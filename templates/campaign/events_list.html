@@ -1,0 +1,62 @@
+{% extends "campaign/base.html" %}
+
+{% block title %}Events{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
+    <div class="fade-up">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Events</h1>
+      <p class="mt-4 text-white/75 text-lg max-w-3xl">
+        Community meetings, listening sessions, youth engagements, and development forums across Gachui/Ruthimitu Ward.
+        RSVP to receive event reminders.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-10">
+      <div class="fade-up">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="text-2xl font-extrabold">Upcoming</h2>
+          <a href="{% url 'get_involved' %}" class="text-sm font-semibold text-white/70 hover:text-white transition">Get updates →</a>
+        </div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {% for e in upcoming %}
+            <a href="{% url 'event_detail' e.slug %}" class="group rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow hover:bg-white/10 transition">
+              <div class="text-xs font-semibold text-white/60">{{ e.start_datetime|date:"D, d M Y" }} • {{ e.start_datetime|time:"g:i A" }}</div>
+              <div class="mt-2 text-lg font-extrabold group-hover:text-campaign-gold transition">{{ e.title }}</div>
+              <div class="mt-1 text-sm text-white/70">{{ e.venue }}</div>
+              <div class="mt-3 text-sm text-white/70 leading-relaxed">{{ e.description|truncatechars:140 }}</div>
+              <div class="mt-4 text-sm font-semibold">View & RSVP →</div>
+            </a>
+          {% empty %}
+            <div class="rounded-3xl border border-white/15 bg-white/5 p-8 shadow-glow text-white/75">
+              <div class="text-lg font-extrabold">No upcoming events listed</div>
+              <p class="mt-2">Create events in the admin panel to show meeting schedules here.</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <h2 class="text-2xl font-extrabold">Recent past events</h2>
+        <div class="mt-4 grid gap-3">
+          {% for e in past %}
+            <div class="rounded-2xl border border-white/15 bg-white/5 p-5 shadow-glow">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <div class="text-sm font-extrabold">{{ e.title }}</div>
+                  <div class="text-xs text-white/60">{{ e.venue }} • {{ e.start_datetime|date:"D, d M Y" }}</div>
+                </div>
+                <a href="{% url 'event_detail' e.slug %}" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-black/20 px-4 py-2 text-sm font-semibold hover:bg-white/10 transition">
+                  View
+                </a>
+              </div>
+            </div>
+          {% empty %}
+            <div class="text-sm text-white/70">No past events yet.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

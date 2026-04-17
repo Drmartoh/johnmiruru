@@ -1,0 +1,88 @@
+{% extends "campaign/base.html" %}
+{% load static %}
+
+{% block title %}About John Miruru{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="fade-up">
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">About John Miruru</h1>
+        <p class="mt-4 text-white/75 text-lg leading-relaxed">
+          John Miruru is a community organizer and development-minded leader who believes ward leadership should be visible, accountable, and present in every village.
+          His campaign is grounded in listening, practical budgeting, and delivering projects that citizens can verify.
+        </p>
+
+        <div class="mt-7 grid gap-4">
+          <div class="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow">
+            <div class="text-sm font-bold">Leadership journey</div>
+            <ul class="mt-3 grid gap-2 text-sm text-white/75">
+              <li>Worked with youth groups to strengthen sports, talent, and small business networks.</li>
+              <li>Partnered with local committees to prioritize roads, drainage, and safe footpaths.</li>
+              <li>Advocated for reliable water access and transparent project reporting at ward level.</li>
+              <li>Supported parents and schools during education drives, bursary awareness, and mentorship.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow">
+            <div class="text-sm font-bold">Vision</div>
+            <p class="mt-3 text-sm text-white/75 leading-relaxed">
+              A ward where every shilling of development money delivers visible value: clean water points, passable roads in all seasons, dignified markets, empowered youth,
+              and a leadership office that publishes plans, budgets, and progress updates openly.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-col sm:flex-row gap-3">
+          <a href="{% url 'manifesto' %}" class="inline-flex items-center justify-center rounded-xl bg-campaign-gold text-black px-5 py-3 font-extrabold hover:opacity-95 transition">
+            Read the manifesto
+          </a>
+          <a href="{% url 'get_involved' %}" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+            Register support
+          </a>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="rounded-3xl border border-white/15 bg-white/5 p-3 shadow-glow">
+          <img src="{% static 'img/candidate.svg' %}" alt="Candidate portrait placeholder" class="w-full h-auto rounded-2xl" loading="lazy" />
+        </div>
+        <div class="mt-5 rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow">
+          <div class="text-sm font-bold">Message to residents</div>
+          <p class="mt-3 text-sm text-white/75 leading-relaxed">
+            “This campaign is not about noise. It is about results. When elected, I will publish a clear ward priorities list, share project timelines, and meet residents
+            consistently to report progress. Leadership must be accountable to wananchi.”
+          </p>
+          <div class="mt-3 text-xs text-white/60">— John Miruru</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14">
+    <div class="rounded-3xl border border-white/15 bg-white/5 p-8 shadow-glow fade-up">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-extrabold">Watch: Vision for Gachui/Ruthimitu Ward</h2>
+          <p class="mt-3 text-white/75 max-w-2xl">
+            A short video message explaining the plan for roads, water, youth empowerment and transparent ward funds.
+            Replace the video link with the official campaign video when available.
+          </p>
+        </div>
+        <a href="{% url 'contact' %}" class="inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 font-extrabold hover:opacity-90 transition">
+          Book a meeting
+        </a>
+      </div>
+      <div class="mt-6 aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black/30">
+        <iframe
+          class="h-full w-full"
+          src="https://www.youtube.com/embed/ysz5S6PUM-U"
+          title="Campaign video"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

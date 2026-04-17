@@ -1,0 +1,100 @@
+{% extends "campaign/base.html" %}
+
+{% block title %}Get Involved{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
+    <div class="fade-up">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Get Involved</h1>
+      <p class="mt-4 text-white/75 text-lg max-w-3xl">
+        Help us mobilize voters and deliver a results-driven campaign. Register as a supporter to receive updates, or volunteer to work with the team on the ground.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-3xl border border-white/15 bg-white/5 p-7 shadow-glow fade-up">
+        <h2 class="text-2xl font-extrabold">Supporter registration</h2>
+        <p class="mt-2 text-sm text-white/70">Get verified updates, meeting schedules and announcements.</p>
+        <form method="post" class="mt-5 grid gap-4">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="supporter" />
+          <div>
+            <label class="text-xs font-semibold text-white/70">Full name</label>
+            {{ supporter_form.full_name }}
+            {% if supporter_form.full_name.errors %}<div class="text-xs text-red-200 mt-1">{{ supporter_form.full_name.errors }}</div>{% endif %}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Phone</label>
+            {{ supporter_form.phone }}
+            {% if supporter_form.phone.errors %}<div class="text-xs text-red-200 mt-1">{{ supporter_form.phone.errors }}</div>{% endif %}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Location</label>
+            {{ supporter_form.location }}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">How would you like to support?</label>
+            {{ supporter_form.interest }}
+          </div>
+          <button class="inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 font-extrabold hover:opacity-90 transition" type="submit">
+            Register as supporter
+          </button>
+          <div class="text-xs text-white/60">We use your contact details only for campaign communication.</div>
+        </form>
+      </div>
+
+      <div class="rounded-3xl border border-white/15 bg-white/5 p-7 shadow-glow fade-up">
+        <h2 class="text-2xl font-extrabold">Volunteer with the team</h2>
+        <p class="mt-2 text-sm text-white/70">Join door-to-door mobilization, event coordination, or communications.</p>
+        <form method="post" class="mt-5 grid gap-4">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="volunteer" />
+          <div>
+            <label class="text-xs font-semibold text-white/70">Full name</label>
+            {{ volunteer_form.full_name }}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Phone</label>
+            {{ volunteer_form.phone }}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Location</label>
+            {{ volunteer_form.location }}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Skills</label>
+            {{ volunteer_form.skills }}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Availability</label>
+            {{ volunteer_form.availability }}
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-white/70">Notes (optional)</label>
+            {{ volunteer_form.notes }}
+          </div>
+          <button class="inline-flex items-center justify-center rounded-xl bg-campaign-gold text-black px-5 py-3 font-extrabold hover:opacity-95 transition" type="submit">
+            Submit volunteer details
+          </button>
+          <div class="text-xs text-white/60">A team member will reach out with next steps.</div>
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-3xl border border-white/15 bg-gradient-to-r from-white/5 via-white/5 to-white/10 p-8 shadow-glow fade-up">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-extrabold">Prefer to support financially?</h2>
+          <p class="mt-3 text-white/75 max-w-3xl">
+            Your contribution helps with meeting logistics, printed materials, and voter outreach.
+            We keep our spending practical and community-focused.
+          </p>
+        </div>
+        <a href="{% url 'donations' %}" class="inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 font-extrabold hover:opacity-90 transition">
+          Go to donations
+        </a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

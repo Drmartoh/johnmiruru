@@ -1,0 +1,227 @@
+{% extends "campaign/base.html" %}
+{% load static %}
+
+{% block title %}John Miruru Campaign Website{% endblock %}
+
+{% block content %}
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-60">
+      <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-campaign-red/30 blur-3xl"></div>
+      <div class="absolute top-32 right-0 h-96 w-96 rounded-full bg-campaign-gold/25 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-campaign-green/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-10 lg:pt-16">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div class="fade-up">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
+            <span class="h-2 w-2 rounded-full bg-campaign-green"></span>
+            Gachui/Ruthimitu Ward • Nyandarua County
+          </div>
+          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+            Leadership you can <span class="text-campaign-gold">measure</span>.
+            <span class="block text-white/80 text-2xl sm:text-3xl mt-3 font-bold">Kazi. Uwazi. Maendeleo.</span>
+          </h1>
+          <p class="mt-5 text-white/75 text-lg leading-relaxed max-w-xl">
+            John Miruru is running for MCA to deliver practical solutions: passable roads, reliable water, youth empowerment, and transparent ward development funds.
+          </p>
+
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <a href="{% url 'get_involved' %}" class="inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 font-bold hover:opacity-90 transition">
+              Join the movement
+            </a>
+            <a href="{% url 'donations' %}" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-bold hover:bg-white/10 transition">
+              Donate via M-Pesa
+            </a>
+            <a href="{% url 'manifesto' %}" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-transparent px-5 py-3 font-semibold text-white/80 hover:text-white hover:bg-white/10 transition">
+              Read the manifesto
+            </a>
+          </div>
+
+          {% if next_event %}
+            <div class="mt-8 rounded-2xl border border-white/15 bg-white/5 p-5 shadow-glow fade-up">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <div class="text-xs font-semibold text-white/70">Next event</div>
+                  <div class="text-lg font-extrabold">{{ next_event.title }}</div>
+                  <div class="text-sm text-white/70">{{ next_event.venue }} • {{ next_event.start_datetime|date:"D, d M Y" }} • {{ next_event.start_datetime|time:"g:i A" }}</div>
+                </div>
+                <a href="{% url 'event_detail' next_event.slug %}" class="inline-flex items-center justify-center rounded-xl bg-campaign-gold text-black px-4 py-2 font-bold hover:opacity-95 transition">
+                  View details & RSVP
+                </a>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-3 items-center" data-countdown-iso="{{ next_event.start_datetime|date:'c' }}">
+                <div class="text-xs font-semibold text-white/70 w-full sm:w-auto">Countdown:</div>
+                <div class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/20 px-4 py-2">
+                  <span class="text-2xl font-extrabold" data-part="d">0</span>
+                  <span class="text-xs text-white/60">days</span>
+                </div>
+                <div class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/20 px-4 py-2">
+                  <span class="text-2xl font-extrabold" data-part="h">00</span>
+                  <span class="text-xs text-white/60">hrs</span>
+                </div>
+                <div class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/20 px-4 py-2">
+                  <span class="text-2xl font-extrabold" data-part="m">00</span>
+                  <span class="text-xs text-white/60">min</span>
+                </div>
+                <div class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/20 px-4 py-2">
+                  <span class="text-2xl font-extrabold" data-part="s">00</span>
+                  <span class="text-xs text-white/60">sec</span>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="fade-up">
+          <div class="relative rounded-3xl border border-white/15 bg-white/5 p-3 shadow-glow">
+            <div class="absolute -top-6 -left-6 h-16 w-16 rounded-2xl bg-campaign-red/30 blur-xl"></div>
+            <img
+              src="{% static 'img/candidate.svg' %}"
+              alt="John Miruru campaign portrait placeholder"
+              class="w-full h-auto rounded-2xl"
+              loading="eager"
+            />
+            <div class="mt-3 grid grid-cols-3 gap-2">
+              <div class="rounded-2xl border border-white/10 bg-black/20 p-3 text-center">
+                <div class="text-xs text-white/60">Focus</div>
+                <div class="font-bold">Jobs</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/20 p-3 text-center">
+                <div class="text-xs text-white/60">Focus</div>
+                <div class="font-bold">Water</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-black/20 p-3 text-center">
+                <div class="text-xs text-white/60">Focus</div>
+                <div class="font-bold">Roads</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {% for s in stats %}
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow fade-up">
+          <div class="text-4xl font-extrabold" data-counter="{{ s.value }}">0</div>
+          <div class="mt-2 text-sm text-white/70">{{ s.label }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14">
+    <div class="grid gap-8 lg:grid-cols-3 lg:items-start">
+      <div class="lg:col-span-2">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="text-2xl font-extrabold">Latest Updates</h2>
+          <a class="text-sm font-semibold text-white/70 hover:text-white transition" href="{% url 'blog_list' %}">View all →</a>
+        </div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {% for post in latest_posts %}
+            <a href="{% url 'blog_detail' post.slug %}" class="group rounded-2xl border border-white/15 bg-white/5 p-5 shadow-glow hover:bg-white/10 transition fade-up">
+              <div class="text-xs font-semibold text-white/60">{{ post.published_at|date:"d M Y" }}</div>
+              <div class="mt-2 text-lg font-extrabold group-hover:text-campaign-gold transition">{{ post.title }}</div>
+              <div class="mt-2 text-sm text-white/70 leading-relaxed">{{ post.excerpt }}</div>
+              <div class="mt-4 text-sm font-semibold">Read more →</div>
+            </a>
+          {% empty %}
+            <div class="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow">
+              <div class="font-semibold">No posts yet</div>
+              <div class="text-sm text-white/70 mt-2">
+                Add posts in the admin panel to show campaign updates here.
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow fade-up">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold">Ward Poll</h3>
+          <span class="text-xs font-semibold text-white/60">Quick vote</span>
+        </div>
+        {% if poll %}
+          <div class="mt-3 text-white/80 font-semibold">{{ poll.question }}</div>
+          <form method="post" action="{% url 'poll_vote' %}" class="mt-4 grid gap-2">
+            {% csrf_token %}
+            {% for choice in poll.choices.all %}
+              <label class="rounded-xl border border-white/15 bg-black/20 px-4 py-3 text-sm hover:bg-white/10 transition flex items-center gap-3">
+                <input type="radio" name="choice_id" value="{{ choice.id }}" class="accent-campaign-gold" />
+                <span class="flex-1">{{ choice.choice_text }}</span>
+                <span class="text-xs text-white/60">{{ choice.votes }} votes</span>
+              </label>
+            {% endfor %}
+            <button class="mt-2 inline-flex items-center justify-center rounded-xl bg-campaign-gold text-black px-4 py-2 font-extrabold hover:opacity-95 transition" type="submit">
+              Submit vote
+            </button>
+            <div class="text-xs text-white/60">
+              Poll results update instantly after you vote.
+            </div>
+          </form>
+        {% else %}
+          <div class="mt-3 text-sm text-white/70">
+            No active poll right now. Create one in the admin panel to engage voters.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14">
+    <div class="rounded-3xl border border-white/15 bg-gradient-to-r from-white/5 via-white/5 to-white/10 p-8 shadow-glow overflow-hidden relative fade-up">
+      <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-campaign-gold/20 blur-3xl"></div>
+      <div class="relative grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Ready to make Gachui/Ruthimitu stronger?</h2>
+          <p class="mt-3 text-white/75">
+            Register your support today. We’ll share verified campaign updates, meeting schedules, and volunteer opportunities in your area.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a href="{% url 'get_involved' %}" class="inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 font-extrabold hover:opacity-90 transition">
+            Register support
+          </a>
+          <a href="{% url 'events_list' %}" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-black/20 px-5 py-3 font-semibold text-white/80 hover:bg-white/10 hover:text-white transition">
+            See upcoming events
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-extrabold">Campaign Moments</h2>
+      <a class="text-sm font-semibold text-white/70 hover:text-white transition" href="{% url 'gallery' %}">Open gallery →</a>
+    </div>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for item in gallery_featured %}
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-3 shadow-glow fade-up">
+          {% if item.media_type == "image" and item.image %}
+            <a href="{% url 'gallery' %}" class="block" data-lightbox-src="{{ item.image.url }}" data-lightbox-alt="{{ item.title }}">
+              <img src="{{ item.image.url }}" alt="{{ item.title }}" class="h-56 w-full object-cover rounded-xl" loading="lazy" />
+            </a>
+          {% else %}
+            <div class="h-56 rounded-xl border border-white/10 bg-black/20 flex items-center justify-center text-white/70">
+              Video: <a class="underline ml-2" href="{{ item.video_url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+            </div>
+          {% endif %}
+          <div class="mt-3 px-2 pb-2">
+            <div class="text-sm font-bold">{{ item.title }}</div>
+            <div class="text-xs text-white/60">{{ item.get_category_display }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-glow text-sm text-white/70">
+          No featured gallery items yet. Add some in the admin panel to showcase community work.
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+

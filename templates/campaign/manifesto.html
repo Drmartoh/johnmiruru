@@ -1,0 +1,81 @@
+{% extends "campaign/base.html" %}
+
+{% block title %}Manifesto{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
+    <div class="fade-up">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Manifesto</h1>
+      <p class="mt-4 text-white/75 text-lg max-w-3xl">
+        A clear plan built around service delivery, transparency, and opportunity. The focus is simple:
+        fix what’s broken, protect the vulnerable, and invest in youth and local enterprise.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-3xl border border-white/15 bg-white/5 p-7 shadow-glow fade-up">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-campaign-gold/20 border border-white/15 flex items-center justify-center">🛣️</div>
+          <h2 class="text-xl font-extrabold">Roads & Infrastructure</h2>
+        </div>
+        <ul class="mt-4 grid gap-2 text-sm text-white/75">
+          <li>Ward-wide priority map for grading, culverts, and drainage before rainy seasons.</li>
+          <li>Open contractor accountability: publish work schedules, materials list, and site updates.</li>
+          <li>Improve safety with footpaths, signage and lighting around busy junctions and markets.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-3xl border border-white/15 bg-white/5 p-7 shadow-glow fade-up">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-campaign-green/20 border border-white/15 flex items-center justify-center">💧</div>
+          <h2 class="text-xl font-extrabold">Water & Sanitation</h2>
+        </div>
+        <ul class="mt-4 grid gap-2 text-sm text-white/75">
+          <li>Repair and protect existing water points; reduce downtime through local maintenance teams.</li>
+          <li>Support borehole and gravity projects with proper budgeting and transparent procurement.</li>
+          <li>Promote clean water storage and hygiene education—especially in schools.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-3xl border border-white/15 bg-white/5 p-7 shadow-glow fade-up">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-campaign-red/20 border border-white/15 flex items-center justify-center">🎓</div>
+          <h2 class="text-xl font-extrabold">Education & Bursaries</h2>
+        </div>
+        <ul class="mt-4 grid gap-2 text-sm text-white/75">
+          <li>Fair bursary process: publish criteria, timelines, and bursary award lists publicly.</li>
+          <li>Mentorship and career talks with local professionals and alumni.</li>
+          <li>Support learning environments: desks, sanitation, and safe school access routes.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-3xl border border-white/15 bg-white/5 p-7 shadow-glow fade-up">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">🧑‍🤝‍🧑</div>
+          <h2 class="text-xl font-extrabold">Youth, Jobs & Enterprise</h2>
+        </div>
+        <ul class="mt-4 grid gap-2 text-sm text-white/75">
+          <li>Skills and internship linkages: connect youth to TVET, attachments and local opportunities.</li>
+          <li>Support organized youth and women groups to access government funds and markets.</li>
+          <li>Sports and talent development: structured tournaments and equipment partnerships.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-3xl border border-white/15 bg-gradient-to-r from-white/5 via-white/5 to-white/10 p-8 shadow-glow fade-up">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-extrabold">Accountability pledge</h2>
+          <p class="mt-3 text-white/75 max-w-3xl">
+            Publish ward priorities, share timelines, hold open barazas, and provide quarterly progress updates.
+            Leadership must report to wananchi—not the other way around.
+          </p>
+        </div>
+        <a href="{% url 'get_involved' %}" class="inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 font-extrabold hover:opacity-90 transition">
+          Join as a supporter
+        </a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
